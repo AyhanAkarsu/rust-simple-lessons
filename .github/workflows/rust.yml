@@ -1,0 +1,29 @@
+name: Rust examples
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Rust toolchain
+        run: rustc --version && cargo --version
+      - name: Compile five binaries
+        run: cargo build --bins
+      - name: Run unit tests
+        run: cargo test --all-targets
+      - name: Run all five console examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo run --quiet --bin bank-account
+          cargo run --quiet --bin banking-system
+          cargo run --quiet --bin concatenate-strings | grep -F 'Hello, world!'
+          cargo run --quiet --bin filter-condition | grep -F '[3]'
+          printf '6\n/\n3\n' | cargo run --quiet --bin calculator | grep -F 'The result is: 2'
+          if printf '6\n/\n0\n' | cargo run --quiet --bin calculator; then exit 1; fi
