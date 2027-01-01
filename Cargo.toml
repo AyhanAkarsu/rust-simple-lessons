@@ -1,0 +1,25 @@
+[package]
+name = "rust-simple-lessons"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "bank-account"
+path = "bankAccount.rs"
+
+[[bin]]
+name = "banking-system"
+path = "bankingSystem.rs"
+
+[[bin]]
+name = "calculator"
+path = "calculator.rs"
+
+[[bin]]
+name = "concatenate-strings"
+path = "concatenateStrings.rs"
+
+[[bin]]
+name = "filter-condition"
+path = "filterCondition.rs"
